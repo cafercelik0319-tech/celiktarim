@@ -24,14 +24,14 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;margin:0;color:v
 .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:12px 0 4px;text-align:center}
 
 /* Kayan Resim (Slider) */
-.slider{position:relative;width:100%;height:230px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:14px 0 0;background:var(--green-d)}
+.slider{position:relative;width:100%;height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:14px 0 0;background:var(--green-d)}
 .slides{display:flex;width:100%;height:100%;transition:transform .5s ease-in-out}
 .slide{min-width:100%;height:100%;position:relative}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:.9rem;font-weight:600}
-.s-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2b2a1a;font-size:1.1rem;font-weight:700;cursor:pointer;z-index:2}
+.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:.95rem;font-weight:600}
+.s-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#2b2a1a;font-size:1.1rem;font-weight:700;cursor:pointer;z-index:2}
 .s-btn.prev{left:10px}.s-btn.next{right:10px}
-.dots{position:absolute;bottom:10px;right:12px;display:flex;gap:6px;z-index:2}
+.dots{position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:2}
 .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
 .dot.active{background:var(--gold)}
 
@@ -61,7 +61,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 
 <div class="marquee">
   <div class="marquee-track">
-    🌿 Çelik Tarım • Bahçeden sofranıza doğal lezzetler • Soğuk sıkım 0.3 asit zeytinyağı, taze gözleme, bazlama, doğal ıhlamur ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 650 TL ve üzeri teslimat ücretsiz!
+    🌿 Çelik Tarım • Bahçeden sofranıza doğal lezzetler • Soğuk sıkım 0.3 asit zeytinyağı, el açması gözleme, köy bazlaması, doğal dağ ıhlamuru ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 650 TL ve üzeri teslimat ücretsiz!
   </div>
 </div>
 
@@ -76,16 +76,24 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 <div class="slider" aria-label="Ürün Görselleri">
   <div class="slides" id="slides">
     <div class="slide">
-      <img alt="Çelik Tarım sıkma zeytinyağı şişeleri" src="zeytinyagi.jpg" onerror="this.src='https://placehold.co/640x230/4a5d23/faf6e8?text=Soguk+Sikim+Zeytinyagi'">
+      <img alt="Çelik Tarım sıkma zeytinyağı şişeleri" src="zeytinyagi.jpg" onerror="this.src='https://placehold.co/640x260/4a5d23/faf6e8?text=Soguk+Sikim+Zeytinyagi'">
       <div class="slide-cap">0.3 Asit Soğuk Sıkım Zeytinyağı</div>
     </div>
     <div class="slide">
-      <img alt="Çelik Tarım gözleme ve bazlama" src="img/gozleme.jpg" onerror="this.src='https://placehold.co/640x230/33421a/faf6e8?text=El+Acmasi+Gozleme+ve+Bazlama'">
-      <div class="slide-cap">Günlük El Açması Gözleme & Köy Bazlaması</div>
+      <img alt="Çelik Tarım el açması gözleme" src="Gemini_Generated_Image_c46380951e4262b9 (1).jpeg">
+      <div class="slide-cap">El Açması Gözleme</div>
     </div>
     <div class="slide">
-      <img alt="Çelik Tarım ıhlamur ve ev yapımı mantı" src="img/ihlamur-manti.jpg" onerror="this.src='https://placehold.co/640x230/5c6e32/faf6e8?text=Dogal+Ihlamur+ve+Ev+Yapimi+Manti'">
-      <div class="slide-cap">Doğal Kurutma Ihlamur & Ev Yapımı Mantı</div>
+      <img alt="Çelik Tarım köy bazlaması" src="Gemini_Generated_Image_c46380951e4262b9 (2).jpeg">
+      <div class="slide-cap">Sıcak Köy Bazlaması</div>
+    </div>
+    <div class="slide">
+      <img alt="Çelik Tarım doğal dağ ıhlamuru" src="image_85ba7e.jpg">
+      <div class="slide-cap">Doğal Dağ Ihlamuru</div>
+    </div>
+    <div class="slide">
+      <img alt="Çelik Tarım el yapımı ev mantısı" src="Gemini_Generated_Image_c46380951e4262b9.jpeg">
+      <div class="slide-cap">El Yapımı Ev Mantısı</div>
     </div>
   </div>
   <button class="s-btn prev" type="button" onclick="moveSlide(-1)" aria-label="Önceki">&#10094;</button>
@@ -138,8 +146,8 @@ var T=[
 {id:"t1",ic:"🫙",n:"Soğuk sıkım sıkma zeytinyağı",d:"500 ml · 0.3 asit",p:340},
 {id:"t2",ic:"🫓",n:"El açması gözleme",d:"Peynirli / patatesli / ıspanaklı / pırasalı (adet)",p:60},
 {id:"t3",ic:"🍞",n:"Köy bazlaması",d:"Günlük taze (adet)",p:40},
-{id:"t4",ic:"🍵",n:"Doğal ıhlamur",d:"Gölgede kurutulmuş (paket)",p:120},
-{id:"t5",ic:"🥟",n:"Ev yapımı mantı",d:"500 gr",p:220}];
+{id:"t4",ic:"🍵",n:"Doğal dağ ıhlamuru",d:"Gölgede kurutulmuş (paket)",p:120},
+{id:"t5",ic:"🥟",n:"El yapımı ev mantısı",d:"500 gr",p:220}];
 var all=P.concat(T),cart={};
 function fmt(n){return n.toLocaleString("tr-TR")+" TL"}
 function row(x){
