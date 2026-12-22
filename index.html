@@ -6,14 +6,15 @@
 <title>Çelik Tarım | Bahçeden Sofranıza Doğal Lezzetler</title>
 <style>
 :root{
-  --bg:#fbf8ee;
-  --card:#ffffff;
-  --ink:#2c301e;
-  --mute:#6e705c;
-  --green:#4f6824;
-  --green-d:#3e531b;
+  --bg:#f2ede0;
+  --card:#fffdf7;
+  --ink:#2b301d;
+  --mute:#63664f;
+  --green:#4a6121;
+  --green-d:#364718;
   --gold:#c9a227;
-  --line:#eae4cc;
+  --gold-l:#f5ecd2;
+  --line:#ded6ba;
   --on:#fff;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -23,56 +24,109 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
   margin:0;
-  background:radial-gradient(circle at top,#ffffff 0%,#f7f3e4 100%);
   color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   line-height:1.5;
+  /* Ne boğucu koyu ne soğuk beyaz: sıcak keten doku + yumuşak zeytin & altın geçişleri */
+  background-color:#f2ede0;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(74,97,33,.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(201,162,39,.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(74,97,33,.10) 0px, transparent 50%),
+    radial-gradient(rgba(74,97,33,.06) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 100% 100%, 22px 22px;
+  background-attachment:fixed;
 }
 
 /* Üst Kayan Yazı Bandı */
-.marquee{background:var(--green-d);color:#fffdf4;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:.86rem;font-weight:600;letter-spacing:.2px}
+.marquee{background:var(--green-d);color:#fffdf4;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:.86rem;font-weight:600;letter-spacing:.2px;border-bottom:2px solid var(--gold)}
 .marquee-track{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
 @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
-header{text-align:center;padding:26px 0 16px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;margin:0;color:var(--green);letter-spacing:.5px}
-.tag{color:var(--mute);margin:4px 0 0;font-style:italic}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:12px 0 4px;text-align:center;box-shadow:0 2px 8px rgba(44,48,30,.04)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+
+/* Üst Başlık Kartı */
+header{
+  text-align:center;
+  padding:24px 18px 18px;
+  background:linear-gradient(180deg, rgba(255,253,247,.96) 0%, rgba(245,236,210,.55) 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 4px 16px rgba(54,71,24,.07);
+}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;margin:4px 0 0;color:var(--green-d);letter-spacing:.5px}
+.tag{color:var(--green);margin:4px 0 0;font-style:italic;font-weight:500}
+.note{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--green);
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:.92rem;
+  margin:14px 0 0;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(54,71,24,.04);
+}
 
 /* Kayan Resim (Slider) */
-.slider{position:relative;width:100%;height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:14px 0 0;background:var(--green-d);box-shadow:0 4px 12px rgba(44,48,30,.08)}
+.slider{position:relative;width:100%;height:260px;border-radius:16px;overflow:hidden;border:2px solid var(--card);margin:16px 0 0;background:var(--green-d);box-shadow:0 6px 18px rgba(54,71,24,.12)}
 .slides{display:flex;width:100%;height:100%;transition:transform .5s ease-in-out}
 .slide{min-width:100%;height:100%;position:relative}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:.95rem;font-weight:600}
-.s-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2b2a1a;font-size:1.1rem;font-weight:700;cursor:pointer;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 12px;background:linear-gradient(transparent,rgba(32,42,14,.84));color:#fff;font-size:.96rem;font-weight:600}
+.s-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,253,247,.92);color:var(--green-d);font-size:1.1rem;font-weight:700;cursor:pointer;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .s-btn.prev{left:10px}.s-btn.next{right:10px}
 .dots{position:absolute;bottom:12px;right:12px;display:flex;gap:6px;z-index:2}
 .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
 .dot.active{background:var(--gold)}
 
-h2{font-family:Georgia,serif;font-size:1.3rem;margin:26px 0 10px;color:var(--green)}
-h3{font-size:1rem;margin:16px 0 8px;color:var(--mute);font-weight:600}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(44,48,30,.05)}
-.item .ic{font-size:1.8rem}
+h2{
+  font-family:Georgia,serif;
+  font-size:1.35rem;
+  margin:28px 0 12px;
+  color:var(--green-d);
+  padding-bottom:6px;
+  border-bottom:2px solid rgba(201,162,39,.45);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+h3{font-size:.98rem;margin:18px 0 8px;color:var(--green);font-weight:700;letter-spacing:.2px}
+
+.item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 14px;
+  margin-bottom:10px;
+  box-shadow:0 3px 10px rgba(54,71,24,.06);
+}
+.item .ic{font-size:1.85rem;background:var(--gold-l);width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .item .info{flex:1;min-width:0}
-.item b{display:block}.item small{color:var(--mute)}
-.price{font-weight:700;color:var(--green);white-space:nowrap}
-.badge{display:inline-block;background:var(--gold);color:#2b2a1a;border-radius:99px;font-size:.72rem;font-weight:700;padding:1px 8px;margin-left:6px}
+.item b{display:block;color:var(--ink)}
+.item small{color:var(--mute)}
+.price{font-weight:700;color:var(--green-d);white-space:nowrap}
+.badge{display:inline-block;background:var(--gold);color:#2b2a1a;border-radius:99px;font-size:.72rem;font-weight:700;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:1.2rem;cursor:pointer}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--green);background:#fbf8ee;color:var(--green-d);font-size:1.2rem;font-weight:600;cursor:pointer}
+.qty button:active{background:var(--green);color:#fff}
 .qty span{min-width:18px;text-align:center;font-weight:700}
 .add{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px;box-shadow:0 2px 8px rgba(44,48,30,.05)}
-label{display:block;font-size:.88rem;color:var(--mute);margin:10px 0 4px}
-input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fbf8ee;color:var(--ink)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 -2px 10px rgba(44,48,30,.06)}
+
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px;box-shadow:0 3px 10px rgba(54,71,24,.06)}
+label{display:block;font-size:.88rem;color:var(--mute);margin:10px 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#f9f6eb;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,247,.97);backdrop-filter:blur(8px);border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 -4px 14px rgba(54,71,24,.08)}
 .bar div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .tot{flex:1}.bar .tot small{color:var(--mute);display:block}.bar .tot b{font-size:1.15rem}
-#send{background:var(--green);color:var(--on);border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
-#send.disabled{opacity:.45;pointer-events:none}
-footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
+.bar .tot{flex:1}.bar .tot small{color:var(--mute);display:block}.bar .tot b{font-size:1.2rem;color:var(--green-d)}
+#send{background:var(--green);color:var(--on);border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;box-shadow:0 3px 8px rgba(74,97,33,.25)}
+#send.disabled{opacity:.45;pointer-events:none;box-shadow:none}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px;padding-top:14px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -85,6 +139,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 
 <div class="wrap">
 <header>
+<div style="font-size:2.1rem">🫒</div>
 <h1>ÇELİK TARIM</h1>
 <p class="tag">Bahçeden sofranıza doğal lezzetler</p>
 <div class="note">Gölbaşı ve çevresine elden teslim<br><b>1.000 TL ve üzeri</b> siparişlerde teslimat ücretsiz, altında 150 TL<br>Sınırlı sayıda taze mahsul<br>Ürünleri seçin, bilgilerinizi yazın; sizi arayıp siparişinizi teyit edelim.</div>
@@ -93,7 +148,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 <div class="slider" aria-label="Ürün Görselleri">
   <div class="slides" id="slides">
     <div class="slide">
-      <img alt="Çelik Tarım sıkma zeytinyağı şişeleri" src="zeytinyagi.jpg" onerror="this.src='https://placehold.co/640x260/4f6824/fbf8ee?text=Soguk+Sikim+Zeytinyagi'">
+      <img alt="Çelik Tarım sıkma zeytinyağı şişeleri" src="zeytinyagi.jpg" onerror="this.src='https://placehold.co/640x260/4a6121/f2ede0?text=Soguk+Sikim+Zeytinyagi'">
       <div class="slide-cap">0.3 Asit Soğuk Sıkım Zeytinyağı</div>
     </div>
     <div class="slide">
@@ -114,13 +169,13 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
   <div class="dots" id="dots"></div>
 </div>
 
-<h2>Kampanyalı paketler</h2>
+<h2>🌿 Kampanyalı paketler</h2>
 <div id="paketler"></div>
 
-<h2>Tekli alımlar</h2>
+<h2>🛒 Tekli alımlar</h2>
 <div id="tekli"></div>
 
-<h2>Teslimat bilgileri</h2>
+<h2>🚚 Teslimat bilgileri</h2>
 <form onsubmit="return false">
 <label for="ad">Ad soyad</label><input id="ad" autocomplete="name">
 <label for="tel">Telefon numaranız</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
@@ -130,7 +185,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 <input type="checkbox" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 </form>
 <div id="msg" class="note" style="display:none;margin-top:12px"></div>
-<footer>Ödeme: teslimatta veya IBAN ile · IBAN bilgisi sipariş onayında telefonla iletilir<br>Telefon numaranız yalnızca siparişiniz için kullanılır<br>Çelik Tarım</footer>
+<footer>Ödeme: teslimatta veya IBAN ile · IBAN bilgisi sipariş onayında telefonla iletilir<br>Telefon numaranız yalnızca siparişiniz için kullanılır<br><b>Çelik Tarım</b></footer>
 </div>
 
 <div class="bar"><div>
