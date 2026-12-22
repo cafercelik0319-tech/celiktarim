@@ -227,7 +227,7 @@ footer{text-align:center;color:var(--mute);font-size:.83rem;margin-top:26px;line
 </header>
 
 <div class="hero">
-  <img alt="Çelik Tarım soğuk sıkım zeytinyağı" src="zeytinyagi.jpg" loading="eager" decoding="async">
+  <img alt="Çelik Tarım soğuk sıkım zeytinyağı ve doğal ürünler" src="zeytinyagi.jpg" loading="eager" decoding="async">
   <div class="hero-overlay">
     <small>Yeni Hasat · 0.3 Asit</small>
     <b>Soğuk Sıkım Zeytinyağı & Günlük Köy Lezzetleri</b>
@@ -241,11 +241,11 @@ footer{text-align:center;color:var(--mute);font-size:.83rem;margin-top:26px;line
   <div class="mini-card"><span class="em">🥟</span><span>Mantı</span></div>
 </div>
 
-<h2>Zeytinyağı</h2>
-<div id="yag"></div>
+<h2>Kampanyalı Paketler</h2>
+<div id="paketler"></div>
 
-<h2>Ev Yapımı & Doğal Ürünler</h2>
-<div id="dogal"></div>
+<h2>Tekli Ürünler</h2>
+<div id="tekli"></div>
 
 <h2>Teslimat bilgileri</h2>
 <form onsubmit="return false">
@@ -271,7 +271,7 @@ footer{text-align:center;color:var(--mute);font-size:.83rem;margin-top:26px;line
 </div>
 
 <div class="bar"><div>
-  <div class="tot"><small id="cnt">Sepet boş</small><b id="total">00 TL</b></div>
+  <div class="tot"><small id="cnt">Sepet boş</small><b id="total">0 TL</b></div>
   <button id="send" class="disabled" type="button">Siparişi gönder</button>
 </div></div>
 
@@ -280,33 +280,37 @@ var KEY="370df2db-2dae-4530-8865-384fd7d3ec13";
 var FREE=650,FEE=150;
 function dl(t){return t>=FREE?0:FEE}
 
-var YAG=[
-  {id:"y1",ic:"🫙",cls:"oil",n:"Soğuk sıkım sıkma zeytinyağı",d:"500 ml · 0.3 asit",p:340,b:"Yeni Hasat"},
-  {id:"y2",ic:"🫙",cls:"oil",n:"Soğuk sıkım sıkma zeytinyağı",d:"750 ml · 0.3 asit",p:0},
-  {id:"y3",ic:"🫙",cls:"oil",n:"Soğuk sıkım sıkma zeytinyağı",d:"1 litre · 0.3 asit",p:0}
+var PAKETLER=[
+  {id:"p1",ic:"🎁",cls:"",n:"Paket 1 · Kahvaltı & Çay Keyfi",d:"500 ml sıkma zeytinyağı (0.3 asit) + 3 gözleme + 2 bazlama + ıhlamur",p:420,old:480},
+  {id:"p2",ic:"⭐",cls:"",n:"Paket 2 · Anadolu Sofrası",d:"750 ml sıkma zeytinyağı (0.3 asit) + 1 kg el açması mantı + 2 bazlama",p:540,old:620,b:"En Çok Tercih Edilen"},
+  {id:"p3",ic:"🏡",cls:"",n:"Paket 3 · Aile Boyu Köy Seti",d:"1 litre sıkma zeytinyağı (0.3 asit) + 1 kg mantı + 4 gözleme + 3 bazlama + ıhlamur",p:780,old:890}
 ];
 
-var DOGAL=[
-  {id:"d1",ic:"🫓",cls:"",n:"Gözleme",d:"Peynirli / patatesli / ıspanaklı / pırasalı (not kısmına yazın)",p:0,b:"Günlük"},
-  {id:"d2",ic:"🍞",cls:"",n:"Bazlama",d:"Sıcacık taze köy bazlaması",p:0},
-  {id:"d3",ic:"🌿",cls:"",n:"Ihlamur",d:"100 gr doğal kurutulmuş",p:0},
-  {id:"d4",ic:"🥟",cls:"",n:"Mantı",d:"Ev yapımı el açması mantı",p:0,b:"El Açması"}
+var TEKLI=[
+  {id:"t1",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"500 ml · 0.3 asit",p:310},
+  {id:"t2",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"750 ml · 0.3 asit",p:450},
+  {id:"t3",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"1 litre · 0.3 asit",p:580},
+  {id:"t4",ic:"🥟",cls:"",n:"El açması ev mantısı",d:"1 kg",p:240,b:"El Açması"},
+  {id:"t5",ic:"🫓",cls:"",n:"El açması köy gözlemesi",d:"Peynirli / patatesli / ıspanaklı / pırasalı (not kısmına yazın)",p:50,b:"Günlük"},
+  {id:"t6",ic:"🍞",cls:"",n:"Taş fırın köy bazlaması",d:"1 adet",p:35},
+  {id:"t7",ic:"🌿",cls:"",n:"Doğal dağ ıhlamuru",d:"1 paket",p:90}
 ];
 
-var all=YAG.concat(DOGAL),cart={};
+var all=PAKETLER.concat(TEKLI),cart={};
 
 function fmt(n){
-  return (n===0?"00":n.toLocaleString("tr-TR"))+" TL";
+  return n.toLocaleString("tr-TR")+" TL";
 }
 
 function row(x){
+  var old=x.old?' <small style="text-decoration:line-through;display:inline;margin-left:4px;font-weight:400">'+x.old+' TL</small>':"";
   var b=x.b?'<span class="badge">'+x.b+'</span>':"";
   return '<div class="item '+x.cls+'"><div class="ic">'+x.ic+'</div><div class="info"><b>'+x.n+b+'</b><small>'+x.d+'</small></div>'+
-  '<div class="add"><div class="price">'+fmt(x.p)+'</div><div class="qty"><button onclick="ch(\''+x.id+'\',-1)" aria-label="Azalt">−</button><span id="q_'+x.id+'">0</span><button onclick="ch(\''+x.id+'\',1)" aria-label="Arttır">+</button></div></div></div>';
+  '<div class="add"><div class="price">'+fmt(x.p)+old+'</div><div class="qty"><button onclick="ch(\''+x.id+'\',-1)" aria-label="Azalt">−</button><span id="q_'+x.id+'">0</span><button onclick="ch(\''+x.id+'\',1)" aria-label="Arttır">+</button></div></div></div>';
 }
 
-document.getElementById("yag").innerHTML=YAG.map(row).join("");
-document.getElementById("dogal").innerHTML=DOGAL.map(row).join("");
+document.getElementById("paketler").innerHTML=PAKETLER.map(row).join("");
+document.getElementById("tekli").innerHTML=TEKLI.map(row).join("");
 
 function ch(id,d){
   cart[id]=Math.max(0,(cart[id]||0)+d);
