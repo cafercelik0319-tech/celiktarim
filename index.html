@@ -1,398 +1,561 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Çelik Tarım | Bahçeden Sofranıza Doğal Lezzetler</title>
-<style>
-:root{
-  --bg:#fffaf0;
-  --card:#ffffff;
-  --ink:#2d2015;
-  --mute:#7a6655;
-  --green:#3f6212;
-  --green-d:#2d470d;
-  --accent:#c2410c;
-  --accent-soft:#ffedd5;
-  --gold:#d97706;
-  --gold-soft:#fef3c7;
-  --line:#f0e3cf;
-  --on:#ffffff;
-  --shadow:0 6px 20px rgba(45,32,21,.06);
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#1c1712;
-    --card:#26201a;
-    --ink:#f9efe2;
-    --mute:#bfa995;
-    --green:#84cc16;
-    --green-d:#65a30d;
-    --accent:#f97316;
-    --accent-soft:#431407;
-    --gold:#fbbf24;
-    --gold-soft:#451a03;
-    --line:#3b3026;
-    --on:#1c1712;
-    --shadow:0 6px 20px rgba(0,0,0,.35)
-  }
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  line-height:1.5
-}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 128px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çelik Tarım | Bahçeden Sofranıza Doğal Lezzetler</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --olive: #3a5233;
+      --olive-dark: #283b22;
+      --gold: #c69a3f;
+      --text: #222520;
+      --muted: #5d6459;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(34, 37, 32, 0.08);
+    }
 
-/* Header */
-header{text-align:center;padding:28px 0 18px}
-.brand-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--gold-soft);color:var(--gold);
-  font-weight:700;font-size:.78rem;letter-spacing:.4px;
-  padding:5px 12px;border-radius:99px;margin-bottom:8px;
-  border:1px solid rgba(217,119,6,.25)
-}
-h1{
-  font-family:Georgia,"Times New Roman",serif;
-  font-size:2.35rem;margin:0;color:var(--green);
-  letter-spacing:.6px;line-height:1.1
-}
-.tag{color:var(--accent);margin:6px 0 0;font-style:italic;font-weight:500;font-size:1.02rem}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.note{
-  background:linear-gradient(135deg,var(--card),var(--accent-soft));
-  border:1px solid var(--line);
-  border-radius:16px;padding:12px 16px;
-  font-size:.9rem;margin:14px 0 4px;
-  text-align:center;box-shadow:var(--shadow)
-}
-.note b{color:var(--accent)}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-/* Hero Image */
-.hero{
-  position:relative;margin:16px 0 14px;
-  border-radius:20px;overflow:hidden;
-  box-shadow:0 12px 28px rgba(45,32,21,.12);
-  border:1px solid var(--line);
-  background:var(--card)
-}
-.hero img{
-  width:100%;height:260px;object-fit:cover;
-  display:block;transition:transform .4s ease
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(28,23,18,.78) 0%,rgba(28,23,18,.18) 55%,transparent 100%);
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:16px 18px;color:#fff
-}
-.hero-overlay small{
-  text-transform:uppercase;letter-spacing:1px;font-size:.7rem;
-  color:#fde68a;font-weight:700;margin-bottom:2px
-}
-.hero-overlay b{font-family:Georgia,serif;font-size:1.3rem;line-height:1.2}
+    /* Üst Kayan Yazı Bandı */
+    .marquee {
+      background: var(--olive-dark);
+      color: #f4efe3;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
 
-/* Mini visual showcase grid */
-.mini-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px
-}
-.mini-card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:10px 6px;text-align:center;
-  box-shadow:var(--shadow)
-}
-.mini-card .em{font-size:1.6rem;display:block;margin-bottom:2px}
-.mini-card span{font-size:.76rem;font-weight:700;color:var(--ink)}
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 24s linear infinite;
+    }
 
-/* Section titles */
-h2{
-  font-family:Georgia,serif;font-size:1.35rem;
-  margin:24px 0 12px;color:var(--green);
-  display:flex;align-items:center;gap:8px
-}
-h2::after{
-  content:"";flex:1;height:1px;background:var(--line)
-}
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
 
-/* Product Cards */
-.item{
-  display:flex;gap:12px;align-items:center;
-  background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:12px 14px;margin-bottom:11px;
-  box-shadow:var(--shadow);
-  transition:transform .15s ease,border-color .15s ease
-}
-.item:hover{transform:translateY(-1px);border-color:var(--gold)}
-.item .ic{
-  width:52px;height:52px;flex-shrink:0;
-  border-radius:14px;
-  background:var(--accent-soft);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.75rem;
-  border:1px solid rgba(194,65,12,.15)
-}
-.item.oil .ic{
-  background:var(--gold-soft);
-  border-color:rgba(217,119,6,.2)
-}
-.item .info{flex:1;min-width:0}
-.item b{display:block;font-size:1rem;color:var(--ink);line-height:1.25}
-.item small{color:var(--mute);display:block;margin-top:2px;font-size:.82rem;line-height:1.3}
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
+      color: #fff;
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
 
-.price{
-  font-weight:800;color:var(--accent);
-  white-space:nowrap;font-size:1.02rem;
-  background:var(--accent-soft);
-  padding:2px 9px;border-radius:99px
-}
-.item.oil .price{color:var(--green);background:rgba(63,98,18,.1)}
+    .badge {
+      display: inline-block;
+      background: rgba(198, 154, 63, 0.22);
+      border: 1px solid rgba(198, 154, 63, 0.6);
+      color: #f8dfa3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
 
-.badge{
-  display:inline-block;background:var(--accent);color:#fff;
-  border-radius:99px;font-size:.68rem;font-weight:700;
-  padding:2px 8px;margin-left:6px;vertical-align:middle
-}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{
-  width:34px;height:34px;border-radius:50%;
-  border:1.5px solid var(--green);
-  background:var(--card);color:var(--green);
-  font-size:1.2rem;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .15s,color .15s
-}
-.qty button:active{background:var(--green);color:var(--on)}
-.qty span{min-width:20px;text-align:center;font-weight:800;font-size:1rem}
-.add{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      margin-bottom: 8px;
+    }
 
-/* Form */
-form{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:16px;margin-top:8px;
-  box-shadow:var(--shadow)
-}
-label{display:block;font-size:.86rem;color:var(--mute);font-weight:600;margin:10px 0 4px}
-input,textarea{
-  width:100%;font:inherit;padding:11px 12px;
-  border-radius:12px;border:1.5px solid var(--line);
-  background:var(--bg);color:var(--ink);
-  transition:border-color .15s
-}
-input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    header p {
+      max-width: 600px;
+      margin: 0 auto 22px;
+      color: #e4e9e1;
+      font-size: 1.05rem;
+    }
 
-/* Sticky bottom bar */
-.bar{
-  position:fixed;left:0;right:0;bottom:0;
-  background:var(--card);
-  border-top:1px solid var(--line);
-  box-shadow:0 -6px 24px rgba(45,32,21,.08);
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))
-}
-.bar div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .tot{flex:1}
-.bar .tot small{color:var(--mute);display:block;font-size:.8rem}
-.bar .tot b{font-size:1.25rem;color:var(--ink)}
-#send{
-  background:linear-gradient(135deg,var(--accent),#ea580c);
-  color:#fff;border:0;border-radius:14px;
-  padding:14px 20px;font-weight:800;font-size:1rem;
-  cursor:pointer;box-shadow:0 6px 14px rgba(194,65,12,.3);
-  transition:transform .12s,opacity .15s
-}
-#send:active{transform:scale(.97)}
-#send.disabled{opacity:.4;pointer-events:none;box-shadow:none}
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #1f221c;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
 
-footer{text-align:center;color:var(--mute);font-size:.83rem;margin-top:26px;line-height:1.6}
-</style>
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    /* Ana Konteyner */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    /* Kayan Resim (Slider) */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 48px;
+      background: #283b22;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      color: #fff;
+    }
+
+    .slide-caption h3 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .slide-caption p {
+      font-size: 0.95rem;
+      color: #eaeaea;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--olive-dark);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .slider-btn.prev { left: 14px; }
+    .slider-btn.next { right: 14px; }
+
+    .dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--gold);
+    }
+
+    /* Bölüm Başlıkları */
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Ürün Kartları */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(58, 82, 51, 0.08);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--olive);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 14px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--olive);
+      background: transparent;
+      color: var(--olive);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--olive);
+      color: #fff;
+    }
+
+    /* Avantaj Paketi */
+    .combo-box {
+      margin-top: 48px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .combo-box h3 {
+      font-size: 1.45rem;
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+
+    .combo-box p {
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Sipariş */
+    #siparis {
+      margin-top: 48px;
+      text-align: center;
+      background: #eae6dc;
+      border-radius: var(--radius);
+      padding: 40px 24px;
+    }
+
+    #siparis h2 {
+      color: var(--olive-dark);
+      margin-bottom: 10px;
+    }
+
+    #siparis p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    .order-note {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--olive-dark);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--olive-dark);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .slider {
+        height: 250px;
+      }
+      .slide-caption h3 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand-pill">🌿 Gölbaşı / Ankara · Doğal & Taze</div>
-  <h1>ÇELİK TARIM</h1>
-  <p class="tag">Bahçeden sofranıza iştah açan doğal lezzetler</p>
-  <div class="note">
-    <b>650 TL ve üzeri</b> siparişlerde Gölbaşı ve çevresine <b>ücretsiz elden teslim</b><br>
-    Altındaki siparişlerde teslimat 150 TL · Sınırlı sayıda günlük taze üretim<br>
-    Ürünleri seçin, bilgilerinizi yazın; sizi arayıp teyit edelim.
+
+  <!-- Kayan Yazı Bandı -->
+  <div class="marquee">
+    <div class="marquee-content">
+      🌿 Bahçeden Sofranıza Doğal Lezzetler • Soğuk Sıkım 0.3 Asit Zeytinyağı • Günlük Gözleme & Bazlama • Doğal Ihlamur & Ev Yapımı Mantı • Sipariş için mesaj göndermeniz yeterli!
+    </div>
   </div>
-</header>
 
-<div class="hero">
-  <img alt="Çelik Tarım soğuk sıkım zeytinyağı ve doğal ürünler" src="zeytinyagi.jpg" loading="eager" decoding="async">
-  <div class="hero-overlay">
-    <small>Yeni Hasat · 0.3 Asit</small>
-    <b>Soğuk Sıkım Zeytinyağı & Günlük Köy Lezzetleri</b>
-  </div>
-</div>
+  <header>
+    <div class="badge">Doğal & Ev Yapımı</div>
+    <h1>Çelik Tarım</h1>
+    <p>Bahçeden Sofranıza Doğal Lezzetler — Katkısız, taze ve özenle hazırlanan köy ürünlerimiz.</p>
+    <a href="#urunler" class="btn-primary">Ürünleri İncele</a>
+  </header>
 
-<div class="mini-grid">
-  <div class="mini-card"><span class="em">🫓</span><span>Gözleme</span></div>
-  <div class="mini-card"><span class="em">🍞</span><span>Bazlama</span></div>
-  <div class="mini-card"><span class="em">🌿</span><span>Ihlamur</span></div>
-  <div class="mini-card"><span class="em">🥟</span><span>Mantı</span></div>
-</div>
+  <main>
+    <!-- Kayan Resim (Slider) -->
+    <section class="slider" aria-label="Öne Çıkan Görseller">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img src="img/zeytinyagi.jpg" alt="Soğuk Sıkım Zeytinyağı" onerror="this.src='https://placehold.co/1080x360/3a5233/f6f4ef?text=Soguk+Sikim+Zeytinyagi+(img/zeytinyagi.jpg)'">
+          <div class="slide-caption">
+            <h3>Soğuk Sıkım Zeytinyağı (0.3 Asit)</h3>
+            <p>Koyu renkli cam şişelerde ışık almadan muhafaza edilen taze sıkım.</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/gozleme.jpg" alt="Günlük Gözleme ve Bazlama" onerror="this.src='https://placehold.co/1080x360/283b22/f6f4ef?text=Gunluk+Gozleme+ve+Bazlama+(img/gozleme.jpg)'">
+          <div class="slide-caption">
+            <h3>El Açması Gözleme & Bazlama</h3>
+            <p>Peynirli, patatesli, ıspanaklı ve pırasalı çeşitlerle her gün taze.</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/ihlamur-manti.jpg" alt="Doğal Ihlamur ve Ev Yapımı Mantı" onerror="this.src='https://placehold.co/1080x360/4a5f3b/f6f4ef?text=Ihlamur+ve+Ev+Yapimi+Manti+(img/ihlamur-manti.jpg)'">
+          <div class="slide-caption">
+            <h3>Doğal Ihlamur & Ev Yapımı Mantı</h3>
+            <p>Gölgede kurutulmuş aromatik ıhlamur ve bol malzemeli el yapımı mantı.</p>
+          </div>
+        </div>
+      </div>
 
-<h2>Kampanyalı Paketler</h2>
-<div id="paketler"></div>
+      <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Önceki">&#10094;</button>
+      <button class="slider-btn next" onclick="moveSlide(1)" aria-label="Sonraki">&#10095;</button>
+      <div class="dots" id="dots"></div>
+    </section>
 
-<h2>Tekli Ürünler</h2>
-<div id="tekli"></div>
+    <section id="urunler">
+      <div class="section-title">
+        <h2>Ürünlerimiz</h2>
+        <p>Sipariş vermek istediğiniz ürünün butonuna tıklayarak hazır mesajı kopyalayabilirsiniz.</p>
+      </div>
 
-<h2>Teslimat bilgileri</h2>
-<form onsubmit="return false">
-  <label for="ad">Ad soyad</label>
-  <input id="ad" autocomplete="name" placeholder="Örn. Ahmet Yılmaz">
-  <label for="tel">Telefon numaranız</label>
-  <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
-  <label for="ilce">İlçe / mahalle</label>
-  <input id="ilce" placeholder="Örn. Gölbaşı, Şafak Mah.">
-  <label for="adres">Açık adres</label>
-  <textarea id="adres" rows="2" autocomplete="street-address" placeholder="Cadde, sokak, bina ve daire no"></textarea>
-  <label for="not">Sipariş notu (gözleme çeşidi vb. isteğe bağlı)</label>
-  <input id="not" placeholder="Örn. 2 peynirli, 1 ıspanaklı gözleme">
-  <input type="checkbox" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-</form>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-tag">0.3 Asit • Soğuk Sıkım</div>
+            <h3>Zeytinyağı</h3>
+            <p>500 ml ve 1 L koyu cam şişelerde ışık almadan saklanan doğal zeytinyağı.</p>
+          </div>
+          <div>
+            <div class="price">277 TL / L</div>
+            <button class="btn-outline" onclick="copyOrder('Soğuk sıkım zeytinyağı')">Sipariş Mesajı Kopyala</button>
+          </div>
+        </article>
 
-<div id="msg" class="note" style="display:none;margin-top:12px"></div>
-<footer>
-  Ödeme: teslimatta veya IBAN ile · IBAN bilgisi sipariş onayında telefonla iletilir<br>
-  Telefon numaranız yalnızca siparişiniz için kullanılır<br>
-  <b>Çelik Tarım</b>
-</footer>
-</div>
+        <article class="card">
+          <div>
+            <div class="card-tag">Günlük Taze</div>
+            <h3>Gözleme & Bazlama</h3>
+            <p>Peynirli, patatesli, ıspanaklı ve pırasalı el açması gözleme ile köy bazlaması.</p>
+          </div>
+          <div>
+            <div class="price">Mesajla Bilgi Alın</div>
+            <button class="btn-outline" onclick="copyOrder('Gözleme / Bazlama')">Sipariş Mesajı Kopyala</button>
+          </div>
+        </article>
 
-<div class="bar"><div>
-  <div class="tot"><small id="cnt">Sepet boş</small><b id="total">0 TL</b></div>
-  <button id="send" class="disabled" type="button">Siparişi gönder</button>
-</div></div>
+        <article class="card">
+          <div>
+            <div class="card-tag">Doğal Kurutma</div>
+            <h3>Ihlamur</h3>
+            <p>Mevsiminde toplanıp gölgede kurutulmuş yoğun aromalı kışlık ıhlamur.</p>
+          </div>
+          <div>
+            <div class="price">Mesajla Bilgi Alın</div>
+            <button class="btn-outline" onclick="copyOrder('Doğal ıhlamur')">Sipariş Mesajı Kopyala</button>
+          </div>
+        </article>
 
-<script>
-var KEY="370df2db-2dae-4530-8865-384fd7d3ec13";
-var FREE=650,FEE=150;
-function dl(t){return t>=FREE?0:FEE}
+        <article class="card">
+          <div>
+            <div class="card-tag">El Yapımı</div>
+            <h3>Mantı</h3>
+            <p>Özenle hazırlanmış, bol malzemeli ve pratik pişirime hazır ev yapımı mantı.</p>
+          </div>
+          <div>
+            <div class="price">Mesajla Bilgi Alın</div>
+            <button class="btn-outline" onclick="copyOrder('Ev yapımı mantı')">Sipariş Mesajı Kopyala</button>
+          </div>
+        </article>
+      </div>
+    </section>
 
-var PAKETLER=[
-  {id:"p1",ic:"🎁",cls:"",n:"Paket 1 · Kahvaltı & Çay Keyfi",d:"500 ml sıkma zeytinyağı (0.3 asit) + 3 gözleme + 2 bazlama + ıhlamur",p:420,old:480},
-  {id:"p2",ic:"⭐",cls:"",n:"Paket 2 · Anadolu Sofrası",d:"750 ml sıkma zeytinyağı (0.3 asit) + 1 kg el açması mantı + 2 bazlama",p:540,old:620,b:"En Çok Tercih Edilen"},
-  {id:"p3",ic:"🏡",cls:"",n:"Paket 3 · Aile Boyu Köy Seti",d:"1 litre sıkma zeytinyağı (0.3 asit) + 1 kg mantı + 4 gözleme + 3 bazlama + ıhlamur",p:780,old:890}
-];
+    <section class="combo-box">
+      <div>
+        <h3>Avantajlı Karma Paket</h3>
+        <p>Tekli alım yerine soğuk sıkım zeytinyağı + gözleme/bazlama + ıhlamur veya mantı içeren karma paketlerimizle daha avantajlı fiyatlardan yararlanın.</p>
+      </div>
+      <a href="#siparis" class="btn-primary">Paket Fiyatı Sor</a>
+    </section>
 
-var TEKLI=[
-  {id:"t1",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"500 ml · 0.3 asit",p:310},
-  {id:"t2",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"750 ml · 0.3 asit",p:450},
-  {id:"t3",ic:"🫙",cls:"oil",n:"Soğuk sıkım zeytinyağı",d:"1 litre · 0.3 asit",p:580},
-  {id:"t4",ic:"🥟",cls:"",n:"El açması ev mantısı",d:"1 kg",p:240,b:"El Açması"},
-  {id:"t5",ic:"🫓",cls:"",n:"El açması köy gözlemesi",d:"Peynirli / patatesli / ıspanaklı / pırasalı (not kısmına yazın)",p:50,b:"Günlük"},
-  {id:"t6",ic:"🍞",cls:"",n:"Taş fırın köy bazlaması",d:"1 adet",p:35},
-  {id:"t7",ic:"🌿",cls:"",n:"Doğal dağ ıhlamuru",d:"1 paket",p:90}
-];
+    <section id="siparis">
+      <h2>Sipariş & İletişim</h2>
+      <p>Sipariş oluşturmak, güncel stok ve paket fiyatlarını öğrenmek için bize mesaj üzerinden ulaşabilirsiniz.</p>
+      <button class="btn-primary" onclick="copyOrder('Karma avantaj paketi ve güncel fiyat listesi')">Hazır Mesajı Kopyala</button>
+      <span class="order-note">celiktarim.tr</span>
+    </section>
+  </main>
 
-var all=PAKETLER.concat(TEKLI),cart={};
+  <footer>
+    © 2026 Çelik Tarım — Bahçeden Sofranıza Doğal Lezzetler
+  </footer>
 
-function fmt(n){
-  return n.toLocaleString("tr-TR")+" TL";
-}
+  <div id="toast" class="toast">Mesaj panoya kopyalandı!</div>
 
-function row(x){
-  var old=x.old?' <small style="text-decoration:line-through;display:inline;margin-left:4px;font-weight:400">'+x.old+' TL</small>':"";
-  var b=x.b?'<span class="badge">'+x.b+'</span>':"";
-  return '<div class="item '+x.cls+'"><div class="ic">'+x.ic+'</div><div class="info"><b>'+x.n+b+'</b><small>'+x.d+'</small></div>'+
-  '<div class="add"><div class="price">'+fmt(x.p)+old+'</div><div class="qty"><button onclick="ch(\''+x.id+'\',-1)" aria-label="Azalt">−</button><span id="q_'+x.id+'">0</span><button onclick="ch(\''+x.id+'\',1)" aria-label="Arttır">+</button></div></div></div>';
-}
+  <script>
+    // Slider (Kayan Resim) Mantığı
+    const slidesContainer = document.getElementById("slides");
+    const slideElements = document.querySelectorAll(".slide");
+    const dotsContainer = document.getElementById("dots");
+    let currentIndex = 0;
 
-document.getElementById("paketler").innerHTML=PAKETLER.map(row).join("");
-document.getElementById("tekli").innerHTML=TEKLI.map(row).join("");
-
-function ch(id,d){
-  cart[id]=Math.max(0,(cart[id]||0)+d);
-  document.getElementById("q_"+id).textContent=cart[id];
-  upd();
-}
-
-function sum(){
-  var t=0,c=0;
-  all.forEach(function(x){
-    var q=cart[x.id]||0;
-    t+=q*x.p;
-    c+=q;
-  });
-  return{t:t,c:c};
-}
-
-function upd(){
-  var s=sum();
-  document.getElementById("total").textContent=fmt(s.t+(s.c?dl(s.t):0));
-  document.getElementById("cnt").textContent=s.c?s.c+" ürün · teslimat "+(dl(s.t)?fmt(dl(s.t)):"ücretsiz"):"Sepet boş";
-  document.getElementById("send").classList.toggle("disabled",!s.c);
-}
-
-function show(t,ok){
-  var m=document.getElementById("msg");
-  m.style.display="block";
-  m.textContent=t;
-  m.style.borderColor=ok?"var(--green)":"#b3261e";
-}
-
-document.getElementById("send").addEventListener("click",async function(){
-  var s=sum();if(!s.c)return;
-  var g=function(i){return document.getElementById(i).value.trim()};
-  if(!g("ad")||!g("tel")||!g("ilce")||!g("adres")){
-    show("Lütfen ad soyad, telefon, ilçe ve açık adres alanlarını doldurun.",false);
-    return;
-  }
-  if(document.getElementById("botcheck").checked)return;
-  var lines=[];
-  all.forEach(function(x){
-    var q=cart[x.id]||0;
-    if(q)lines.push(q+" x "+x.n+" ("+x.d+") = "+fmt(q*x.p));
-  });
-  var f=dl(s.t);
-  var btn=this;
-  btn.classList.add("disabled");
-  btn.textContent="Gönderiliyor...";
-  try{
-    var r=await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({
-        access_key:KEY,
-        subject:"Yeni sipariş – Çelik Tarım ("+fmt(s.t+f)+")",
-        from_name:"Çelik Tarım Sipariş",
-        "Ad soyad":g("ad"),
-        "Telefon":g("tel"),
-        "İlçe":g("ilce"),
-        "Adres":g("adres"),
-        "Not":g("not")||"-",
-        "Ürünler":lines.join("\n"),
-        "Ürün toplamı":fmt(s.t),
-        "Teslimat":f?fmt(f):"ücretsiz",
-        "Genel toplam":fmt(s.t+f)
-      })
+    slideElements.forEach((_, idx) => {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
     });
-    var d=await r.json();
-    if(d.success){
-      show("Siparişiniz alındı. Teşekkürler! En kısa sürede telefonla sizi arayıp teyit edeceğiz.",true);
-      cart={};
-      all.forEach(function(x){document.getElementById("q_"+x.id).textContent=0});
-      ["ad","tel","ilce","adres","not"].forEach(function(i){document.getElementById(i).value=""});
-    }else{
-      throw new Error("x");
+
+    const dots = document.querySelectorAll(".dot");
+
+    function updateSlider() {
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
     }
-  }catch(e){
-    show("Sipariş gönderilemedi. Lütfen biraz sonra tekrar deneyin.",false);
-  }
-  btn.textContent="Siparişi gönder";
-  upd();
-});
-</script>
+
+    function moveSlide(step) {
+      currentIndex = (currentIndex + step + slideElements.length) % slideElements.length;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+    }
+
+    // 4 saniyede bir otomatik kaydır
+    setInterval(() => moveSlide(1), 4000);
+
+    // Mesaj Kopyalama
+    function copyOrder(product) {
+      const text = `Merhaba Çelik Tarım, ${product} hakkında bilgi ve sipariş vermek istiyorum.`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const input = document.createElement("textarea");
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+  </script>
 </body>
 </html>
