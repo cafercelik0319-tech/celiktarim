@@ -6,45 +6,54 @@
   <title>Çelik Tarım | Bahçeden Sofranıza Doğal Lezzetler</title>
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --olive: #3a5233;
-      --olive-dark: #283b22;
-      --gold: #c69a3f;
-      --text: #222520;
-      --muted: #5d6459;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(34, 37, 32, 0.08);
+      --bg: #eef0ea;
+      --card-bg: #ffffff;
+      --olive: #2f4728;
+      --olive-light: #47683d;
+      --gold: #c99a3a;
+      --text: #1f241c;
+      --muted: #5a6255;
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      padding: 16px 10px 40px;
+    }
+
+    /* 9:16 Dikey Afiş / Mobil Öncelikli Çerçeve */
+    .poster {
+      width: 100%;
+      max-width: 460px;
+      background: #f8f7f2;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(31, 36, 28, 0.16);
+      border: 1px solid rgba(47, 71, 40, 0.12);
     }
 
     /* Üst Kayan Yazı Bandı */
     .marquee {
-      background: var(--olive-dark);
-      color: #f4efe3;
+      background: var(--olive);
+      color: #f7f3e8;
       overflow: hidden;
       white-space: nowrap;
       padding: 10px 0;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       letter-spacing: 0.3px;
     }
 
-    .marquee-content {
+    .marquee-track {
       display: inline-block;
       padding-left: 100%;
-      animation: scroll 24s linear infinite;
+      animation: scroll 20s linear infinite;
     }
 
     @keyframes scroll {
@@ -52,79 +61,41 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Header */
-    header {
-      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
-      color: #fff;
-      padding: 48px 20px 36px;
+    /* Marka Başlık */
+    .brand {
       text-align: center;
+      padding: 20px 18px 14px;
+      background: var(--card-bg);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(198, 154, 63, 0.22);
-      border: 1px solid rgba(198, 154, 63, 0.6);
-      color: #f8dfa3;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
+    .brand h1 {
+      font-size: 1.9rem;
+      color: var(--olive);
+      letter-spacing: 0.8px;
+      line-height: 1.15;
     }
 
-    header h1 {
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      margin-bottom: 8px;
-    }
-
-    header p {
-      max-width: 600px;
-      margin: 0 auto 22px;
-      color: #e4e9e1;
-      font-size: 1.05rem;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--gold);
-      color: #1f221c;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 12px 26px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-    }
-
-    /* Ana Konteyner */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 20px 56px;
+    .brand p {
+      font-size: 0.92rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 4px;
     }
 
     /* Kayan Resim (Slider) */
     .slider {
       position: relative;
       width: 100%;
-      height: 360px;
-      border-radius: var(--radius);
+      height: 210px;
       overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 48px;
-      background: #283b22;
+      background: var(--olive);
     }
 
     .slides {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.6s ease-in-out;
+      transition: transform 0.55s ease-in-out;
     }
 
     .slide {
@@ -140,22 +111,14 @@
       display: block;
     }
 
-    .slide-caption {
+    .slide-label {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 24px;
+      padding: 12px 16px;
       background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
       color: #fff;
-    }
-
-    .slide-caption h3 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
-    }
-
-    .slide-caption p {
-      font-size: 0.95rem;
-      color: #eaeaea;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .slider-btn {
@@ -163,398 +126,294 @@
       top: 50%;
       transform: translateY(-50%);
       background: rgba(255, 255, 255, 0.85);
-      color: var(--olive-dark);
+      color: var(--olive);
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      font-size: 1.2rem;
-      font-weight: bold;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .slider-btn.prev { left: 14px; }
-    .slider-btn.next { right: 14px; }
-
-    .dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      z-index: 2;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
     }
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
 
-    .dot.active {
-      background: var(--gold);
-    }
-
-    /* Bölüm Başlıkları */
-    .section-title {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .section-title h2 {
-      font-size: 1.9rem;
-      color: var(--olive-dark);
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-    }
-
-    /* Ürün Kartları */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+    /* Paketler Bölümü */
+    .packages {
+      padding: 20px 16px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(58, 82, 51, 0.08);
+      gap: 14px;
     }
 
-    .card-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .section-head {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--olive);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    .pkg {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1.5px solid rgba(47, 71, 40, 0.14);
+      position: relative;
+    }
+
+    .pkg.featured {
+      border-color: var(--gold);
+      background: #fffdf7;
+      box-shadow: 0 6px 18px rgba(201, 154, 58, 0.18);
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--gold);
+      color: #1f241c;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .price {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--olive-dark);
-      margin-bottom: 14px;
-    }
-
-    .btn-outline {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--olive);
-      background: transparent;
+    .pkg h2 {
+      font-size: 1.08rem;
       color: var(--olive);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-outline:hover {
+    .pkg-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--olive);
+      white-space: nowrap;
+    }
+
+    .pkg ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pkg ul li {
+      padding: 2px 0;
+    }
+
+    .pkg ul li::before {
+      content: "✔ ";
+      color: var(--olive-light);
+      font-weight: 700;
+    }
+
+    .pkg-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
       background: var(--olive);
       color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    /* Avantaj Paketi */
-    .combo-box {
-      margin-top: 48px;
-      background: var(--surface);
+    .pkg.featured .pkg-btn {
+      background: var(--gold);
+      color: #1f241c;
+    }
+
+    /* Alt Sipariş Alanı */
+    .cta {
+      margin: 14px 16px 20px;
+      padding: 16px;
       border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
-      border-left: 6px solid var(--gold);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      background: var(--olive);
+      color: #fff;
+      text-align: center;
     }
 
-    .combo-box h3 {
-      font-size: 1.45rem;
-      color: var(--olive-dark);
+    .cta p {
+      font-size: 0.9rem;
       margin-bottom: 6px;
     }
 
-    .combo-box p {
-      color: var(--muted);
-      max-width: 600px;
+    .cta a {
+      color: #f6dc9b;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
     }
 
-    /* Sipariş */
-    #siparis {
-      margin-top: 48px;
-      text-align: center;
-      background: #eae6dc;
-      border-radius: var(--radius);
-      padding: 40px 24px;
-    }
-
-    #siparis h2 {
-      color: var(--olive-dark);
-      margin-bottom: 10px;
-    }
-
-    #siparis p {
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 22px;
-    }
-
-    .order-note {
-      display: block;
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: var(--olive-dark);
-      font-weight: 600;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Toast */
+    /* Bildirim */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--olive-dark);
+      background: #1f241c;
       color: #fff;
-      padding: 12px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 99;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 640px) {
-      .slider {
-        height: 250px;
-      }
-      .slide-caption h3 {
-        font-size: 1.15rem;
-      }
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- Kayan Yazı Bandı -->
-  <div class="marquee">
-    <div class="marquee-content">
-      🌿 Bahçeden Sofranıza Doğal Lezzetler • Soğuk Sıkım 0.3 Asit Zeytinyağı • Günlük Gözleme & Bazlama • Doğal Ihlamur & Ev Yapımı Mantı • Sipariş için mesaj göndermeniz yeterli!
+  <div class="poster">
+    <!-- Üst Kayan Yazı -->
+    <div class="marquee">
+      <div class="marquee-track">
+        🌿 Bahçeden Sofranıza Doğal Lezzetler • Soğuk Sıkım 0.3 Asit Zeytinyağı • El Açması Gözleme & Bazlama • Doğal Ihlamur • Ev Yapımı Mantı • Sipariş için mesaj atın!
+      </div>
     </div>
-  </div>
 
-  <header>
-    <div class="badge">Doğal & Ev Yapımı</div>
-    <h1>Çelik Tarım</h1>
-    <p>Bahçeden Sofranıza Doğal Lezzetler — Katkısız, taze ve özenle hazırlanan köy ürünlerimiz.</p>
-    <a href="#urunler" class="btn-primary">Ürünleri İncele</a>
-  </header>
+    <!-- Başlık -->
+    <header class="brand">
+      <h1>ÇELİK TARIM</h1>
+      <p>Bahçeden Sofranıza Doğal Lezzetler</p>
+    </header>
 
-  <main>
     <!-- Kayan Resim (Slider) -->
-    <section class="slider" aria-label="Öne Çıkan Görseller">
+    <section class="slider">
       <div class="slides" id="slides">
         <div class="slide">
-          <img src="img/zeytinyagi.jpg" alt="Soğuk Sıkım Zeytinyağı" onerror="this.src='https://placehold.co/1080x360/3a5233/f6f4ef?text=Soguk+Sikim+Zeytinyagi+(img/zeytinyagi.jpg)'">
-          <div class="slide-caption">
-            <h3>Soğuk Sıkım Zeytinyağı (0.3 Asit)</h3>
-            <p>Koyu renkli cam şişelerde ışık almadan muhafaza edilen taze sıkım.</p>
-          </div>
+          <img src="img/zeytinyagi.jpg" alt="Soğuk Sıkım Zeytinyağı" onerror="this.src='https://placehold.co/460x210/2f4728/f8f7f2?text=Soguk+Sikim+Zeytinyagi'">
+          <div class="slide-label">0.3 Asit Soğuk Sıkım Zeytinyağı (Koyu Cam Şişe)</div>
         </div>
         <div class="slide">
-          <img src="img/gozleme.jpg" alt="Günlük Gözleme ve Bazlama" onerror="this.src='https://placehold.co/1080x360/283b22/f6f4ef?text=Gunluk+Gozleme+ve+Bazlama+(img/gozleme.jpg)'">
-          <div class="slide-caption">
-            <h3>El Açması Gözleme & Bazlama</h3>
-            <p>Peynirli, patatesli, ıspanaklı ve pırasalı çeşitlerle her gün taze.</p>
-          </div>
+          <img src="img/gozleme.jpg" alt="Gözleme ve Bazlama" onerror="this.src='https://placehold.co/460x210/3f5a36/f8f7f2?text=Gozleme+ve+Bazlama'">
+          <div class="slide-label">Günlük El Açması Gözleme & Köy Bazlaması</div>
         </div>
         <div class="slide">
-          <img src="img/ihlamur-manti.jpg" alt="Doğal Ihlamur ve Ev Yapımı Mantı" onerror="this.src='https://placehold.co/1080x360/4a5f3b/f6f4ef?text=Ihlamur+ve+Ev+Yapimi+Manti+(img/ihlamur-manti.jpg)'">
-          <div class="slide-caption">
-            <h3>Doğal Ihlamur & Ev Yapımı Mantı</h3>
-            <p>Gölgede kurutulmuş aromatik ıhlamur ve bol malzemeli el yapımı mantı.</p>
-          </div>
+          <img src="img/ihlamur-manti.jpg" alt="Ihlamur ve Mantı" onerror="this.src='https://placehold.co/460x210/4f6a44/f8f7f2?text=Ihlamur+ve+Ev+Yapimi+Manti'">
+          <div class="slide-label">Doğal Ihlamur & Ev Yapımı Mantı</div>
         </div>
       </div>
-
       <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Önceki">&#10094;</button>
       <button class="slider-btn next" onclick="moveSlide(1)" aria-label="Sonraki">&#10095;</button>
-      <div class="dots" id="dots"></div>
     </section>
 
-    <section id="urunler">
-      <div class="section-title">
-        <h2>Ürünlerimiz</h2>
-        <p>Sipariş vermek istediğiniz ürünün butonuna tıklayarak hazır mesajı kopyalayabilirsiniz.</p>
-      </div>
+    <!-- Paket Listesi -->
+    <main class="packages">
+      <div class="section-head">Paketlerimiz</div>
 
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-tag">0.3 Asit • Soğuk Sıkım</div>
-            <h3>Zeytinyağı</h3>
-            <p>500 ml ve 1 L koyu cam şişelerde ışık almadan saklanan doğal zeytinyağı.</p>
-          </div>
-          <div>
-            <div class="price">277 TL / L</div>
-            <button class="btn-outline" onclick="copyOrder('Soğuk sıkım zeytinyağı')">Sipariş Mesajı Kopyala</button>
-          </div>
-        </article>
+      <!-- Paket 1 -->
+      <article class="pkg">
+        <div class="pkg-top">
+          <h2>1. Başlangıç Paketi</h2>
+          <span class="pkg-price">Mesajla Sor</span>
+        </div>
+        <ul>
+          <li>500 ml Soğuk Sıkım Zeytinyağı (0.3 Asit)</li>
+          <li>Günlük Taze Gözleme / Bazlama Seçeneği</li>
+        </ul>
+        <button class="pkg-btn" onclick="copyOrder('1. Başlangıç Paketi')">Bu Paketi İste</button>
+      </article>
 
-        <article class="card">
-          <div>
-            <div class="card-tag">Günlük Taze</div>
-            <h3>Gözleme & Bazlama</h3>
-            <p>Peynirli, patatesli, ıspanaklı ve pırasalı el açması gözleme ile köy bazlaması.</p>
-          </div>
-          <div>
-            <div class="price">Mesajla Bilgi Alın</div>
-            <button class="btn-outline" onclick="copyOrder('Gözleme / Bazlama')">Sipariş Mesajı Kopyala</button>
-          </div>
-        </article>
+      <!-- Paket 2 (Öne Çıkan / En Avantajlı) -->
+      <article class="pkg featured">
+        <span class="pkg-badge">En Avantajlı</span>
+        <div class="pkg-top">
+          <h2>2. Aile Sofrası Paketi</h2>
+          <span class="pkg-price">Özel Fiyat</span>
+        </div>
+        <ul>
+          <li>1 L Soğuk Sıkım Zeytinyağı (0.3 Asit)</li>
+          <li>Peynirli / Patatesli / Ispanaklı Gözleme & Bazlama</li>
+          <li>Ev Yapımı Mantı</li>
+          <li>Doğal Kurutma Ihlamur</li>
+        </ul>
+        <button class="pkg-btn" onclick="copyOrder('2. Aile Sofrası Paketi')">Bu Paketi İste</button>
+      </article>
 
-        <article class="card">
-          <div>
-            <div class="card-tag">Doğal Kurutma</div>
-            <h3>Ihlamur</h3>
-            <p>Mevsiminde toplanıp gölgede kurutulmuş yoğun aromalı kışlık ıhlamur.</p>
-          </div>
-          <div>
-            <div class="price">Mesajla Bilgi Alın</div>
-            <button class="btn-outline" onclick="copyOrder('Doğal ıhlamur')">Sipariş Mesajı Kopyala</button>
-          </div>
-        </article>
+      <!-- Paket 3 -->
+      <article class="pkg">
+        <div class="pkg-top">
+          <h2>3. Kışlık Şifa Paketi</h2>
+          <span class="pkg-price">Mesajla Sor</span>
+        </div>
+        <ul>
+          <li>1 L Soğuk Sıkım Zeytinyağı (Koyu Cam Şişe)</li>
+          <li>Doğal Kurutma Ihlamur</li>
+          <li>Ev Yapımı Mantı</li>
+        </ul>
+        <button class="pkg-btn" onclick="copyOrder('3. Kışlık Şifa Paketi')">Bu Paketi İste</button>
+      </article>
 
-        <article class="card">
-          <div>
-            <div class="card-tag">El Yapımı</div>
-            <h3>Mantı</h3>
-            <p>Özenle hazırlanmış, bol malzemeli ve pratik pişirime hazır ev yapımı mantı.</p>
-          </div>
-          <div>
-            <div class="price">Mesajla Bilgi Alın</div>
-            <button class="btn-outline" onclick="copyOrder('Ev yapımı mantı')">Sipariş Mesajı Kopyala</button>
-          </div>
-        </article>
-      </div>
-    </section>
+      <!-- Paket 4: Tekli Zeytinyağı -->
+      <article class="pkg">
+        <div class="pkg-top">
+          <h2>Tekli Zeytinyağı (1 L)</h2>
+          <span class="pkg-price">277 TL</span>
+        </div>
+        <ul>
+          <li>Soğuk Sıkım • 0.3 Asit • Koyu Cam Şişe</li>
+        </ul>
+        <button class="pkg-btn" onclick="copyOrder('Tekli 1 L Zeytinyağı (277 TL)')">Sipariş Mesajı Kopyala</button>
+      </article>
+    </main>
 
-    <section class="combo-box">
-      <div>
-        <h3>Avantajlı Karma Paket</h3>
-        <p>Tekli alım yerine soğuk sıkım zeytinyağı + gözleme/bazlama + ıhlamur veya mantı içeren karma paketlerimizle daha avantajlı fiyatlardan yararlanın.</p>
-      </div>
-      <a href="#siparis" class="btn-primary">Paket Fiyatı Sor</a>
-    </section>
+    <!-- Alt İletişim -->
+    <footer class="cta">
+      <p>Sipariş ve paket fiyatları için doğrudan mesaj göndermeniz yeterli.</p>
+      <a href="https://celiktarim.tr/">https://celiktarim.tr/</a>
+    </footer>
+  </div>
 
-    <section id="siparis">
-      <h2>Sipariş & İletişim</h2>
-      <p>Sipariş oluşturmak, güncel stok ve paket fiyatlarını öğrenmek için bize mesaj üzerinden ulaşabilirsiniz.</p>
-      <button class="btn-primary" onclick="copyOrder('Karma avantaj paketi ve güncel fiyat listesi')">Hazır Mesajı Kopyala</button>
-      <span class="order-note">celiktarim.tr</span>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 Çelik Tarım — Bahçeden Sofranıza Doğal Lezzetler
-  </footer>
-
-  <div id="toast" class="toast">Mesaj panoya kopyalandı!</div>
+  <div id="toast" class="toast">Sipariş mesajı kopyalandı!</div>
 
   <script>
-    // Slider (Kayan Resim) Mantığı
-    const slidesContainer = document.getElementById("slides");
-    const slideElements = document.querySelectorAll(".slide");
-    const dotsContainer = document.getElementById("dots");
-    let currentIndex = 0;
-
-    slideElements.forEach((_, idx) => {
-      const dot = document.createElement("span");
-      dot.className = "dot" + (idx === 0 ? " active" : "");
-      dot.onclick = () => goToSlide(idx);
-      dotsContainer.appendChild(dot);
-    });
-
-    const dots = document.querySelectorAll(".dot");
-
-    function updateSlider() {
-      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
-      dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
-    }
+    // Slider
+    const slides = document.getElementById("slides");
+    const total = document.querySelectorAll(".slide").length;
+    let index = 0;
 
     function moveSlide(step) {
-      currentIndex = (currentIndex + step + slideElements.length) % slideElements.length;
-      updateSlider();
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
     }
+    setInterval(() => moveSlide(1), 3500);
 
-    function goToSlide(index) {
-      currentIndex = index;
-      updateSlider();
-    }
-
-    // 4 saniyede bir otomatik kaydır
-    setInterval(() => moveSlide(1), 4000);
-
-    // Mesaj Kopyalama
-    function copyOrder(product) {
-      const text = `Merhaba Çelik Tarım, ${product} hakkında bilgi ve sipariş vermek istiyorum.`;
+    // Mesaj Kopyala
+    function copyOrder(paket) {
+      const msg = `Merhaba Çelik Tarım, ${paket} hakkında bilgi ve sipariş vermek istiyorum.`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(msg).then(showToast);
       } else {
-        fallbackCopy(text);
+        const t = document.createElement("textarea");
+        t.value = msg;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        document.body.removeChild(t);
+        showToast();
       }
-    }
-
-    function fallbackCopy(text) {
-      const input = document.createElement("textarea");
-      input.value = text;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      document.body.removeChild(input);
-      showToast();
     }
 
     function showToast() {
       const toast = document.getElementById("toast");
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
+      setTimeout(() => toast.classList.remove("show"), 2200);
     }
   </script>
 </body>
