@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 
 <div class="marquee">
   <div class="marquee-track">
-    🌿 Çelik Tarım • Bahçeden sofranıza doğal lezzetler • Soğuk sıkım 0.3 asit zeytinyağı, el açması gözleme, köy bazlaması, doğal dağ ıhlamuru (100 gr) ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 650 TL ve üzeri teslimat ücretsiz!
+    🌿 Çelik Tarım • Bahçeden sofranıza doğal lezzetler • Soğuk sıkım 0.3 asit zeytinyağı, el açması gözleme, köy bazlaması, ev yapımı yaprak sarması ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 1.000 TL ve üzeri teslimat ücretsiz!
   </div>
 </div>
 
@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
 <div style="font-size:2rem">🫒</div>
 <h1>ÇELİK TARIM</h1>
 <p class="tag">Bahçeden sofranıza doğal lezzetler</p>
-<div class="note">Gölbaşı ve çevresine elden teslim<br>650 TL ve üzeri siparişlerde teslimat ücretsiz, altında 150 TL<br>Sınırlı sayıda taze mahsul<br>Ürünleri seçin, bilgilerinizi yazın; sizi arayıp siparişinizi teyit edelim.</div>
+<div class="note">Gölbaşı ve çevresine elden teslim<br><b>1.000 TL ve üzeri</b> siparişlerde teslimat ücretsiz, altında 150 TL<br>Sınırlı sayıda taze mahsul<br>Ürünleri seçin, bilgilerinizi yazın; sizi arayıp siparişinizi teyit edelim.</div>
 </header>
 
 <div class="slider" aria-label="Ürün Görselleri">
@@ -89,12 +89,12 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:24px}
       <div class="slide-cap">Sıcak Köy Bazlaması</div>
     </div>
     <div class="slide">
-      <img alt="Çelik Tarım doğal dağ ıhlamuru" src="Gemini_Generated_Image_c46380951e4262b9 (3).jpeg">
-      <div class="slide-cap">Doğal Dağ Ihlamuru (100 gr)</div>
-    </div>
-    <div class="slide">
       <img alt="Çelik Tarım el yapımı ev mantısı" src="Gemini_Generated_Image_c46380951e4262b9.jpeg">
       <div class="slide-cap">El Yapımı Ev Mantısı</div>
+      </div>
+      <div class="slide">
+      <img alt="Çelik Tarım el yapımı yaprak sarma" src="Gemini_Generated_Image_9c4f1780ddf602f7.jpeg">
+      <div class="slide-cap">El Yapımı Yaprak Sarması</div>
     </div>
   </div>
   <button class="s-btn prev" type="button" onclick="moveSlide(-1)" aria-label="Önceki">&#10094;</button>
@@ -137,12 +137,15 @@ function goSlide(k){sIdx=k;updSlide()}
 setInterval(function(){moveSlide(1)},4000);
 
 // Sipariş & Sepet
-var KEY="370df2db-2dae-4530-8865-384fd7d3ec13";var FREE=650,FEE=150;function dl(t){return t>=FREE?0:FEE}
+var KEY="370df2db-2dae-4530-8865-384fd7d3ec13";
+var FREE=1000,FEE=150;
+function dl(t){return t>=FREE?0:FEE}
+
 var P=[
-{id:"p1",ic:"🎁",n:"Paket 1 · Tadımlık Set",d:"500 ml zeytinyağı (0.3 asit) + 2 adet bazlama + doğal ıhlamur (100 gr)",p:520,old:580},
-{id:"p2",ic:"🥣",n:"Paket 2 · Kahvaltı Seti",d:"500 ml zeytinyağı (0.3 asit) + 2 gözleme (patates/ıspanak) + 2 bazlama",p:680,old:760,b:"En çok tercih edilen"},
-{id:"p3",ic:"🍳",n:"Paket 3 · Mutfak Seti",d:"1 litre zeytinyağı (0.3 asit) + 500 gr ev yapımı mantı",p:750,old:840},
-{id:"p4",ic:"👨‍👩‍👧",n:"Paket 4 · Aile Boyu Set",d:"1 litre zeytinyağı (0.3 asit) + 500 gr mantı + 2 gözleme + 2 bazlama + 100 gr ıhlamur",p:1160,old:1340}];
+{id:"p1",ic:"🎁",n:"Paket 1 · Tadımlık Set",d:"500 ml zeytinyağı (0.3 asit) + 1 sade gözleme + 1 köy bazlaması",p:520,old:560},
+{id:"p2",ic:"🥣",n:"Paket 2 · Kahvaltı Seti",d:"500 ml zeytinyağı (0.3 asit) + 2 içli gözleme + 2 köy bazlaması",p:760,old:860,b:"En çok tercih edilen"},
+{id:"p3",ic:"🍳",n:"Paket 3 · Mutfak Seti",d:"1 litre zeytinyağı (0.3 asit) + 500 gr ev yapımı mantı",p:990,old:1100},
+{id:"p4",ic:"👨‍👩‍👧",n:"Paket 4 · Aile Boyu Set",d:"1 litre zeytinyağı (0.3 asit) + 500 gr mantı + 1 kg ev yapımı yaprak sarması",p:1690,old:1880,b:"Ücretsiz teslimat"}];
 
 var T=[
 // Zeytinyağı seçenekleri (6.000 TL teneke maliyetine göre)
@@ -152,14 +155,14 @@ var T=[
 {id:"z4",ic:"🫙",n:"Soğuk sıkım zeytinyağı",d:"5 litre · 0.3 asit",p:2650},
 {id:"z5",ic:"🛢️",n:"Soğuk sıkım zeytinyağı",d:"18 litre (teneke) · 0.3 asit",p:8400},
 // Gözleme seçenekleri (4 çeşit)
-{id:"g1",ic:"🫓",n:"El açması gözleme · Sade",d:"Günlük taze (adet)",p:130},
-{id:"g2",ic:"🫓",n:"El açması gözleme · Patates",d:"Günlük taze (adet)",p:150},
-{id:"g3",ic:"🫓",n:"El açması gözleme · Peynir ve Havuç",d:"Günlük taze (adet)",p:180},
-{id:"g4",ic:"🫓",n:"El açması gözleme · Ispanak",d:"Günlük taze (adet)",p:150},
+{id:"g1",ic:"🫓",n:"El açması gözleme · Sade",d:"Günlük taze (adet)",p:140},
+{id:"g2",ic:"🫓",n:"El açması gözleme · Patates",d:"Günlük taze (adet)",p:200},
+{id:"g3",ic:"🫓",n:"El açması gözleme · Peynir ve Havuç",d:"Günlük taze (adet)",p:200},
+{id:"g4",ic:"🫓",n:"El açması gözleme · Ispanak",d:"Günlük taze (adet)",p:200},
 // Diğer ürünler
 {id:"t3",ic:"🍞",n:"Köy bazlaması",d:"Günlük taze (adet)",p:40},
-{id:"t4",ic:"🍵",n:"Doğal dağ ıhlamuru",d:"100 gr · gölgede kurutulmuş",p:120},
-{id:"t5",ic:"🥟",n:"El yapımı ev mantısı",d:"500 gr",p:220}];
+{id:"t4",ic:"🥟",n:"El yapımı ev mantısı",d:"500 gr",p:480},
+{id:"t5",ic:"🫑",n:"Ev yapımı yaprak sarması",d:"1 kg",p:780}];
 
 var all=P.concat(T),cart={};
 function fmt(n){return n.toLocaleString("tr-TR")+" TL"}
