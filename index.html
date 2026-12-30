@@ -242,9 +242,9 @@ return '<div class="item"><div class="ic">'+x.ic+'</div><div class="info"><b>'+x
 '<div class="add"><div class="price">'+fmt(x.p)+old+'</div><div class="qty"><button onclick="ch(\''+x.id+'\',-1)" aria-label="Azalt">−</button><span id="q_'+x.id+'">0</span><button onclick="ch(\''+x.id+'\',1)" aria-label="Arttır">+</button></div></div></div>'}
 document.getElementById("paketler").innerHTML=P.map(row).join("");
 document.getElementById("tekli").innerHTML=
-  '<h3>Zeytinyağı (0.3 asit)</h3>'+T.slice(0,5).map(row).join("")+
-  '<h3>El açması gözleme</h3>'+T.slice(5,9).map(row).join("")+
-  '<h3>Diğer ürünler</h3>'+T.slice(9).map(row).join("");
+  '<h3>Zeytinyağı (0.3 asit)</h3>'+T.slice(0,4).map(row).join("")+
+  '<h3>El açması gözleme</h3>'+T.slice(4,8).map(row).join("")+
+  '<h3>Diğer ürünler</h3>'+T.slice(8).map(row).join("");
 function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);document.getElementById("q_"+id).textContent=cart[id];upd()}
 function sum(){var t=0,c=0;all.forEach(function(x){var q=cart[x.id]||0;t+=q*x.p;c+=q});return{t:t,c:c}}
 function upd(){var s=sum();document.getElementById("total").textContent=fmt(s.t+(s.c?dl(s.t):0));
