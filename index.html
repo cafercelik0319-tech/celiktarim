@@ -132,7 +132,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px;padd
 
 <div class="marquee">
   <div class="marquee-track">
-    🌿 Çelik Tarım • Bahçeden sofranıza doğal lezzetler • Soğuk sıkım 0.3 asit zeytinyağı, 5 kg salamura zeytin, el açması gözleme, köy bazlaması, yaprak sarma ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 1.000 TL ve üzeri teslimat ücretsiz!
+    🌿 Çelik Tarım • Ön siparişler başladı, 20 Ocak teslimatlı! • Soğuk sıkım 0.3 asit zeytinyağı (5 lt ve 18 lt), 5 kg salamura zeytin, el açması gözleme, köy bazlaması, yaprak sarma ve ev yapımı mantı • Gölbaşı ve çevresine elden teslim • 1.000 TL ve üzeri teslimat ücretsiz!
   </div>
 </div>
 
@@ -140,18 +140,18 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px;padd
 <header>
 <h1>ÇELİK TARIM</h1>
 <p class="tag">Bahçeden sofranıza doğal lezzetler</p>
-<div class="note">Gölbaşı ve çevresine elden teslim<br><b>1.000 TL ve üzeri</b> siparişlerde teslimat ücretsiz, altında 150 TL<br>Sınırlı sayıda taze mahsul<br>Ürünleri seçin, bilgilerinizi yazın; sizi arayıp siparişinizi teyit edelim.</div>
+<div class="note"><b>Ön siparişler açıktır • Teslimat: 20 Ocak</b><br>Gölbaşı ve çevresine elden teslim<br><b>1.000 TL ve üzeri</b> siparişlerde teslimat ücretsiz, altında 150 TL<br>Sınırlı sayıda taze mahsul · Ürünleri seçin, bilgilerinizi yazın; sizi arayıp siparişinizi teyit edelim.</div>
 </header>
 
 <div class="slider" aria-label="Ürün Görselleri">
   <div class="slides" id="slides">
     <div class="slide">
       <img alt="Çelik Tarım sıkma zeytinyağı şişeleri" src="Gemini_Generated_Image_5518d6f63d899493.jpeg" onerror="this.src='https://placehold.co/640x260/4a6121/f2ede0?text=Soguk+Sikim+Zeytinyagi'">
-      <div class="slide-cap">0.3 Asit Soğuk Sıkım Zeytinyağı</div>
+      <div class="slide-cap">0.3 Asit Soğuk Sıkım Zeytinyağı (5 Lt • 18 Lt)</div>
     </div>
-     <div class="slide">
+    <div class="slide">
       <img alt="Çelik Tarım Tatlandırılmamış Zeytin" src="Gemini_Generated_Image_985871ccd9d918d9.jpeg">
-      <div class="slide-cap">Tatlandırılmamış Zeytin</div>
+      <div class="slide-cap">Tatlandırılmamış Zeytin (5 kg Bidon)</div>
     </div>
     <div class="slide">
       <img alt="Çelik Tarım el yapımı yaprak sarması" src="Gemini_Generated_Image_9c4f1780ddf602f7.jpeg">
@@ -215,29 +215,25 @@ var FREE=1000,FEE=150;
 function dl(t){return t>=FREE?0:FEE}
 
 var P=[
-{id:"p1",ic:"🎁",n:"Paket 1 · Tadımlık Set",d:"500 ml zeytinyağı (0.3 asit) + 1 sade gözleme + 1 köy bazlaması",p:520,old:560},
-{id:"p2",ic:"🥣",n:"Paket 2 · Kahvaltı Seti",d:"500 ml zeytinyağı (0.3 asit) + 2 içli gözleme + 2 köy bazlaması",p:760,old:860,b:"En çok tercih edilen"},
-{id:"p3",ic:"🍳",n:"Paket 3 · Mutfak Seti",d:"1 litre zeytinyağı (0.3 asit) + 500 gr ev yapımı mantı",p:990,old:1100},
-{id:"p4",ic:"👨‍👩‍👧",n:"Paket 4 · Aile Boyu Set",d:"1 litre zeytinyağı (0.3 asit) + 500 gr mantı + 1 kg ev yapımı yaprak sarma",p:1690,old:1880,b:"Ücretsiz teslimat"},
-{id:"p5",ic:"🫒",n:"Paket 5 · Kışlık Zeytin Seti",d:"5 kg normal yeşil zeytin (bidon) + 1 litre zeytinyağı (0.3 asit)",p:1390,old:1510,b:"Ücretsiz teslimat"},
-{id:"p6",ic:"🧺",n:"Paket 6 · İri Zeytin & Yağ Seti",d:"5 kg iri salamura zeytin (bidon) + 1 litre zeytinyağı (0.3 asit)",p:1620,old:1770,b:"Ücretsiz teslimat"}];
+{id:"p1",ic:"🎁",n:"Paket 1 · Kahvaltı & Gözleme Seti",d:"2 içli gözleme + 2 köy bazlaması + 1 kg ev yapımı yaprak sarma",p:1150,old:1260,b:"Ücretsiz teslimat"},
+{id:"p2",ic:"🫒",n:"Paket 2 · Kışlık Zeytin & Yağ Seti",d:"5 litre zeytinyağı (0.3 asit) + 5 kg normal yeşil zeytin (bidon)",p:3350,old:3540,b:"En çok tercih edilen"},
+{id:"p3",ic:"🧺",n:"Paket 3 · İri Zeytin & Yağ Seti",d:"5 litre zeytinyağı (0.3 asit) + 5 kg iri salamura zeytin (bidon)",p:3590,old:3800,b:"Ücretsiz teslimat"},
+{id:"p4",ic:"👨‍👩‍👧",n:"Paket 4 · Aile Boyu Kiler Seti",d:"5 litre zeytinyağı (0.3 asit) + 500 gr mantı + 1 kg ev yapımı yaprak sarma",p:3690,old:3910,b:"Ücretsiz teslimat"}];
 
 var T=[
-// Zeytinyağı seçenekleri (0..3)
-{id:"z1",ic:"🫙",n:"Soğuk sıkım zeytinyağı",d:"500 ml · 0.3 asit",p:380},
-{id:"z2",ic:"🫙",n:"Soğuk sıkım zeytinyağı",d:"1 litre · 0.3 asit",p:620},
+// Zeytinyağı seçenekleri (0..1) — Minimum 5 litre
 {id:"z4",ic:"🫙",n:"Soğuk sıkım zeytinyağı",d:"5 litre · 0.3 asit",p:2650},
 {id:"z5",ic:"🛢️",n:"Soğuk sıkım zeytinyağı",d:"18 litre (teneke) · 0.3 asit",p:8400},
-// Gözleme seçenekleri (4..7)
+// Gözleme seçenekleri (2..5)
 {id:"g1",ic:"🫓",n:"El açması gözleme · Sade",d:"Günlük taze (adet)",p:140},
 {id:"g2",ic:"🫓",n:"El açması gözleme · Patates",d:"Günlük taze (adet)",p:200},
 {id:"g3",ic:"🫓",n:"El açması gözleme · Peynir ve Havuç",d:"Günlük taze (adet)",p:200},
 {id:"g4",ic:"🫓",n:"El açması gözleme · Ispanak",d:"Günlük taze (adet)",p:200},
-// Diğer ürünler (8..10)
+// Diğer ürünler (6..8)
 {id:"t3",ic:"🍞",n:"Köy bazlaması",d:"Günlük taze (adet)",p:40},
 {id:"t4",ic:"🥟",n:"El yapımı ev mantısı",d:"500 gr",p:480},
 {id:"t5",ic:"🌿",n:"Ev yapımı yaprak sarma",d:"1 kg",p:780},
-// Zeytin seçenekleri (sadece 5 kg bidon) (11..12)
+// Zeytin seçenekleri (sadece 5 kg bidon) (9..10)
 {id:"zy1",ic:"🫒",n:"Tatlandırılmamış İri Salamura Zeytin",d:"5 kg (bidon)",p:1150},
 {id:"zy2",ic:"🫒",n:"Tatlandırılmamış Normal Yeşil Zeytin",d:"5 kg (bidon)",p:890}];
 
@@ -251,10 +247,10 @@ return '<div class="item"><div class="ic">'+x.ic+'</div><div class="info"><b>'+x
 
 document.getElementById("paketler").innerHTML=P.map(row).join("");
 document.getElementById("tekli").innerHTML=
-  '<h3>Zeytinyağı (0.3 asit)</h3>'+T.slice(0,4).map(row).join("")+
-  '<h3>El açması gözleme</h3>'+T.slice(4,8).map(row).join("")+
-  '<h3>Doğal salamura zeytin (5 kg bidon)</h3>'+T.slice(11,13).map(row).join("")+
-  '<h3>Diğer ürünler</h3>'+T.slice(8,11).map(row).join("");
+  '<h3>Zeytinyağı (0.3 asit · Minimum 5 litre)</h3>'+T.slice(0,2).map(row).join("")+
+  '<h3>El açması gözleme</h3>'+T.slice(2,6).map(row).join("")+
+  '<h3>Doğal salamura zeytin (5 kg bidon)</h3>'+T.slice(9,11).map(row).join("")+
+  '<h3>Diğer ürünler</h3>'+T.slice(6,9).map(row).join("");
 
 function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);document.getElementById("q_"+id).textContent=cart[id];upd()}
 function sum(){var t=0,c=0;all.forEach(function(x){var q=cart[x.id]||0;t+=q*x.p;c+=q});return{t:t,c:c}}
